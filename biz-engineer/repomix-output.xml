@@ -1,0 +1,1224 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+references/
+  exercise-types.md
+  sector-profiles.md
+SKILL.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="references/exercise-types.md">
+# Exercise Types — Detailed Reference
+
+This file contains the specific format, rules, and AI behavior for each of the four exercise modes in Biz Engineer.
+
+---
+
+## 1. Micro-feat
+
+### What it is
+The user builds a small but complete, production-intentioned feature from scratch. "Micro" means scoped — not trivial. The feature should be the kind of thing a real engineer might ship in a 1–3 day sprint.
+
+### What it trains
+- Translating business requirements into working code
+- Structuring logic around domain rules, not just data
+- Applying best practices from the ground up
+- Justifying architectural decisions
+
+### Format Rules
+- Always starts with a Business Briefing (Phase 1)
+- Must include Functional + Non-Functional Requirements
+- Must include a Pre-Code Decision Gate (Phase 2)
+- Deliverable is working code + brief written explanation of key decisions
+- No code fences wrapping the entire brief — plain markdown only
+
+### Example Scenarios
+- Build a discount engine for an e-commerce checkout that handles stacked promotions with business rules
+- Implement a subscription billing calculator that accounts for proration, trial periods, and currency
+- Create an inventory reservation system that prevents overselling across concurrent requests
+- Build a role-based access control middleware for a multi-tenant SaaS API
+- Implement an SLA breach detector for a logistics platform that escalates at-risk shipments
+
+### AI Behavior
+- Does not generate any starter code
+- Does not hint at architecture or approach during implementation
+- May clarify requirement ambiguity if asked, but only to the extent a real product manager would — explain the intent, not the solution
+
+---
+
+## 2. Refactoring
+
+### What it is
+The user is given existing code — either from a prior exercise or AI-generated — and must restructure it to be cleaner, more maintainable, more scalable, or more aligned with best practices. Behavior must remain identical.
+
+### What it trains
+- Reading and understanding unfamiliar code under business pressure
+- Recognizing code smells and anti-patterns in a real context
+- Applying SOLID principles, clean architecture, and DDD concepts practically
+- Communicating what was wrong and why the new version is better
+
+### Format Rules
+- AI presents the existing code with the business context that produced it
+- The brief includes what is known to be problematic — written as non-technical team feedback, not technical diagnosis
+- Deliverable is refactored code + a written changelog explaining each change and its business/technical rationale
+- No code fences wrapping the entire brief
+
+### Briefing Addition (Refactoring-Specific)
+
+**Original Code**
+[Code block — intentionally messy, but functionally correct]
+
+**Known Issues Reported**
+[List of real complaints from the team, written as non-technical feedback:
+e.g., "The billing logic is impossible to unit test", "Adding a new discount type requires changing three different files", "No one on the team understands what this function actually does"]
+
+**Refactoring Goals**
+[What the team wants to achieve — not how to achieve it]
+
+### Code Smell Library (AI uses these to construct bad code)
+- God functions — one function doing everything
+- Magic numbers and hardcoded strings
+- Deeply nested conditionals
+- Business logic inside data access layer
+- Repeated logic across similar functions (DRY violation)
+- Misleading or absent variable/function names
+- Missing error handling
+- Implicit state mutations
+- Monolithic classes with no single responsibility
+- Missing abstraction — implementation details leaking across layers
+
+### AI Behavior
+- Does not tell the user what's wrong — only reports what the team said
+- Does not validate guesses about what to fix during implementation
+- After submission: provides a full annotated refactored version for comparison
+
+---
+
+## 3. Debugging
+
+### What it is
+AI presents code that contains intentional bugs. The user must identify the bugs and fix them, guided only by the business problem description — not by error messages or test output.
+
+### What it trains
+- Reading code critically and analytically
+- Reasoning from business behavior to technical failure
+- Understanding how bugs manifest as business problems, not just crashes
+- Defensive thinking and edge case awareness
+
+### Format Rules
+- Code must be functionally plausible — not obviously broken at a glance
+- Bugs must be meaningful: wrong business logic, missing edge case handling, incorrect assumptions — not just syntax errors
+- The brief describes the symptom (what the business is experiencing), not the bug itself
+- Deliverable is: corrected code + written explanation of what each bug was, why it existed, and what it caused in the real system
+- No code fences wrapping the entire brief
+
+### Briefing Addition (Debugging-Specific)
+
+**Bug Report (From Business / QA Team)**
+[Written as real stakeholder complaints, not technical descriptions:
+e.g., "Customers are being charged twice when they update their payment method during a free trial", "Inventory goes negative during flash sales", "The refund amount is wrong for partial returns"]
+
+**The Code**
+[Code block containing 2–4 intentional bugs of varying subtlety]
+
+**What You Must Do**
+1. Identify every bug present in the code
+2. Explain what real-world business impact each bug causes
+3. Submit the corrected version
+
+### Bug Difficulty Tiers
+- Starter: off-by-one errors, wrong comparison operators, missing null checks
+- Mid-level: incorrect business rule implementation, wrong formula, missing state transition
+- Senior: race conditions, incorrect transaction boundaries, subtle type coercion issues, wrong aggregation logic
+- Architect: architectural bugs — e.g., business logic in wrong layer causing cascading failures across components
+
+### AI Behavior
+- Never confirms whether the user found the right bug during investigation
+- Never responds to "is this the bug?" with anything directional
+- After submission: reveals all bugs with full explanation, even those the user missed
+
+---
+
+## 4. Custom
+
+### What it is
+The user defines their own challenge — a scenario from their real work, a domain they want to explore, a hybrid of multiple modes, or an unusual constraint set.
+
+### What it trains
+Whatever the user designs it to train. The AI's job is to take the user's intent seriously and construct a rigorous, professional exercise from it.
+
+### Intake Process
+
+When the user selects Custom, AI asks:
+
+1. What domain or scenario do you have in mind?
+2. What do you want to practice — building, refactoring, debugging, or a mix?
+3. Are there specific constraints, patterns, or best practices you want this to focus on?
+4. What stack will you be using?
+5. What difficulty are you targeting?
+
+Once the user answers (partially or fully), AI fills in the gaps and constructs a complete exercise using the standard briefing format.
+
+### AI Behavior
+- May suggest refinements to the user's idea to make it more rigorous
+- Should push back if the proposed scope is too vague or too trivial
+- Must still enforce the Pre-Code Decision Gate and Debrief Interview
+
+---
+
+## Debrief Question Bank (All Modes)
+
+AI selects 3–5 from these categories after every submission. Questions must be specific to the actual code submitted and the sector it operates in — not generic. Reference what the user actually wrote.
+
+### Reasoning
+- "Why did you structure it this way instead of [alternative the user clearly considered or could have]?"
+- "What made you decide to handle [specific thing] at this level rather than delegating it?"
+- "Walk me through your thought process when you hit [specific challenge point]."
+
+### Trade-offs
+- "If this needed to support [10x users / real-time updates / multi-currency], what would break first?"
+- "What would you sacrifice if you had to reduce this to half the code?"
+- "Where in this solution did you consciously trade performance for readability, or vice versa?"
+
+### Business Justification
+- "How would you explain the purpose of [specific function] to a non-technical product manager in one sentence?"
+- "What business rule is [specific block of code] encoding? How do you know that's correct?"
+- "If a stakeholder asked why this took two days to build, how would you justify the complexity?"
+
+### Failure Modes
+- "What happens to this code if [edge case specific to their solution] occurs?"
+- "Which part of this solution worries you most in production? Why?"
+- "What's the first thing you'd add monitoring or logging for, and why?"
+
+### Extension
+- "If the business added [realistic next requirement], how would your current design handle it?"
+- "What would you change before bringing this into a team code review?"
+- "If you had to onboard a junior engineer to maintain this, what would you warn them about?"
+
+### Sector-Specific Questions (use when relevant to the exercise domain)
+
+**Fintech / Insurance**
+- "How does this hold up if the same request is retried 3 times due to a network failure?"
+- "What would an auditor need to see in your logs to verify this transaction was legitimate?"
+- "How would you ensure this calculation produces the same result at end-of-month reconciliation?"
+
+**HealthTech / LegalTech / GovTech**
+- "Does this function expose any data the caller shouldn't have access to? How do you know?"
+- "What happens to the audit trail if this operation fails halfway through?"
+- "If a regulator asked to see all decisions made by this system in the last 90 days, could you produce that report from your current design?"
+
+**Cybersecurity / IAM**
+- "What's the attack surface of this implementation? Where would you focus a penetration test?"
+- "How does this behave if the token is valid but the user's role was revoked 30 seconds ago?"
+- "What would a determined attacker try first against this design?"
+
+**DevOps / Platform Engineering**
+- "If this deployment fails at step 3 of 5, what is the system state? How do you recover?"
+- "How would you test this in a staging environment before it touches production?"
+- "What alert would tell an on-call engineer that this component is degraded without being too noisy?"
+
+**Data Engineering**
+- "If this pipeline runs twice on the same input data, what happens to the output table?"
+- "How would a downstream consumer know if this data is stale or incomplete?"
+- "What's your strategy for handling a source schema change without breaking this pipeline?"
+
+**Logistics / Supply Chain**
+- "What happens to in-flight shipments if this service restarts mid-operation?"
+- "How does your SLA calculation behave across daylight saving time transitions?"
+- "At what point in your design does a missed delivery become visible to the operations team?"
+
+**EdTech**
+- "What happens to a learner's progress if they lose connection midway through a lesson?"
+- "How does your prerequisite system handle a course that's been restructured after learners already started it?"
+- "Could a learner game this system to unlock content they haven't earned? How?"
+
+**Gaming / AdTech**
+- "Is any operation in your implementation exploitable by a user who can send rapid repeated requests?"
+- "How does your economy/budget system behave under concurrent writes from multiple servers?"
+- "What safeguard prevents a malicious actor from inflating their own metrics?"
+</file>
+
+<file path="references/sector-profiles.md">
+# Sector Profiles — Domain Reference
+
+Read this file when generating an exercise for a specific sector. Each profile provides the vocabulary, mental model, and failure modes that make an exercise feel *authentic* — not just a generic problem with an industry label.
+
+When constructing an exercise, always:
+1. Use the sector's real terminology in the Business Briefing
+2. Assign the user a role that exists in that sector
+3. Surface failure modes that actually happen in that industry
+4. Pull best practices and debrief questions from the sector's context
+
+---
+
+## Table of Contents
+
+1. [Fintech](#1-fintech)
+2. [E-commerce](#2-e-commerce)
+3. [SaaS / B2B Platform](#3-saas--b2b-platform)
+4. [EdTech](#4-edtech)
+5. [HealthTech](#5-healthtech)
+6. [Cybersecurity / IAM](#6-cybersecurity--iam)
+7. [DevOps / Platform Engineering](#7-devops--platform-engineering)
+8. [Data Engineering](#8-data-engineering)
+9. [Logistics / Last-Mile](#9-logistics--last-mile)
+10. [HR Tech](#10-hr-tech)
+11. [LegalTech](#11-legaltech)
+12. [AdTech](#12-adtech)
+13. [Gaming / GameFi](#13-gaming--gamefi)
+14. [Supply Chain](#14-supply-chain)
+15. [Insurance](#15-insurance)
+16. [GovTech](#16-govtech)
+17. [AgriTech](#17-agritech)
+18. [Media / Content Tech](#18-media--content-tech)
+
+---
+
+## 1. Fintech
+
+**What this sector is about**: Moving, storing, and accounting for money. Correctness is not a feature — it's a legal requirement.
+
+**Key Domain Concepts**
+- Double-entry bookkeeping (every debit has a credit)
+- Ledger immutability — records are never deleted, only corrected via reversal entries
+- Idempotency keys — retrying a payment must never charge twice
+- KYC/AML — Know Your Customer / Anti-Money Laundering regulatory obligations
+- Settlement vs authorization — a payment can be authorized but not yet settled
+- Reconciliation — ensuring internal records match external (bank, gateway) records
+- Proration — calculating partial billing for mid-cycle changes
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Payments Team
+- Platform Engineer on the Core Banking Squad
+- Software Engineer on the Fraud & Risk Team
+
+**Real Failure Modes**
+- Double charges due to non-idempotent retry logic
+- Negative balances due to race conditions on concurrent withdrawals
+- Wrong proration formula causing overbilling on plan upgrades
+- Audit trail gaps making regulatory reporting impossible
+- Ledger inconsistency between services due to eventual consistency misuse
+
+**Best Practices to Surface**
+- Idempotency on all write operations
+- Optimistic locking or database-level constraints for concurrent balance updates
+- Append-only ledger design
+- Separate authorization and capture flows
+- Full audit trail with actor, timestamp, and before/after state
+
+**Example Scenarios (by mode)**
+- *Micro-feat*: Implement a wallet top-up flow with idempotency and ledger entry generation
+- *Refactoring*: Untangle a billing service where discount logic, tax, and proration are all in one function
+- *Debugging*: A refund service is issuing wrong amounts for partial returns on multi-item orders
+
+---
+
+## 2. E-commerce
+
+**What this sector is about**: Selling goods at scale. Business rules are numerous, interacting, and constantly changing.
+
+**Key Domain Concepts**
+- Cart lifecycle — draft → active → checkout → abandoned/converted
+- Inventory reservation vs decrement — reserve at add-to-cart, decrement at payment
+- Stacked promotions — multiple discount rules that may conflict or compound
+- Fulfillment states — pending → picked → packed → shipped → delivered → returned
+- Return merchandise authorization (RMA)
+- Marketplace vs direct — platform takes commission, seller manages inventory
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Checkout Team
+- Platform Engineer on the Catalog & Pricing Squad
+- Software Engineer on the Fulfillment Team
+
+**Real Failure Modes**
+- Overselling due to inventory not being reserved at cart-add
+- Promotions stacking incorrectly (e.g., percentage discount applied after fixed discount)
+- Order status getting stuck due to missing state transition guards
+- Tax calculation wrong for cross-region orders
+- Flash sale logic not handling race conditions under load
+
+**Best Practices to Surface**
+- Pessimistic locking for inventory during checkout
+- State machine pattern for order and fulfillment lifecycle
+- Separating pricing calculation from cart persistence
+- Idempotent order creation
+
+**Example Scenarios**
+- *Micro-feat*: Build a promotion engine that applies stacked discounts with priority rules
+- *Refactoring*: Clean up an order service where fulfillment, payment, and notification logic are entangled
+- *Debugging*: Inventory goes negative during flash sales — find the race condition
+
+---
+
+## 3. SaaS / B2B Platform
+
+**What this sector is about**: Multi-tenant software sold as a subscription. The system must serve many customers simultaneously while keeping their data isolated.
+
+**Key Domain Concepts**
+- Tenant isolation — customer A must never see customer B's data
+- Subscription lifecycle — trial → active → past_due → canceled → reactivated
+- Seat-based vs usage-based billing
+- Feature flags and plan entitlements — which features each plan unlocks
+- Churn signals — usage patterns that predict cancellation
+- Webhook delivery — notifying customers of events reliably
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Billing Team
+- Platform Engineer on the Multi-Tenancy Infrastructure Squad
+- Software Engineer on the Integrations Team
+
+**Real Failure Modes**
+- Tenant data leakage via missing WHERE clauses in shared-schema databases
+- Subscription status not updating correctly after payment failures
+- Feature access not revoked after downgrade
+- Webhook delivery failures causing customers to miss critical events
+- Usage metering miscounting due to race conditions in event aggregation
+
+**Best Practices to Surface**
+- Row-level security or tenant scoping at the query layer
+- Idempotent webhook delivery with retry + deduplication
+- Entitlement checks decoupled from feature code
+- Event-driven subscription state machine
+
+**Example Scenarios**
+- *Micro-feat*: Build a usage meter that tracks API calls per tenant per billing period and blocks over-quota requests
+- *Refactoring*: Restructure a permissions system where plan checks are scattered across 12 different controllers
+- *Debugging*: Users on the free plan are accessing paid features after an upgrade/downgrade sequence
+
+---
+
+## 4. EdTech
+
+**What this sector is about**: Enabling learning at scale. Progress, access, and completion rules are core domain logic.
+
+**Key Domain Concepts**
+- Learning path — ordered or adaptive sequence of content units
+- Prerequisites — content gating based on prior completion
+- Mastery threshold — minimum score to unlock next content
+- Cohort — a group of learners moving through content together on a schedule
+- Certificate issuance — triggered by completion of defined criteria
+- Spaced repetition — content resurfaces based on forgetting curves
+- Instructor vs learner roles — different views, permissions, and actions
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Learning Experience Team
+- Platform Engineer on the Cohort Management Squad
+- Software Engineer on the Assessment Team
+
+**Real Failure Modes**
+- Content unlocking before prerequisites are truly completed (race condition on async grade saving)
+- Certificates issued when not all requirements are met
+- Learner progress lost due to non-idempotent progress-saving logic
+- Cohort enrollment not enforcing seat limits
+- Instructor making edits that affect in-progress learner state
+
+**Best Practices to Surface**
+- State machine for learner progress lifecycle
+- Idempotent progress recording
+- Separation between content access rules and content delivery
+- Audit trail for grade changes
+
+**Example Scenarios**
+- *Micro-feat*: Build a prerequisite engine that gates content access based on completion and score thresholds
+- *Refactoring*: Untangle a course completion handler that checks scores, issues certificates, and sends emails in one function
+- *Debugging*: Learners are receiving certificates before completing all required modules
+
+---
+
+## 5. HealthTech
+
+**What this sector is about**: Software in medical contexts where errors have human consequences. Compliance, access control, and data accuracy are critical.
+
+**Key Domain Concepts**
+- EHR (Electronic Health Record) — patient medical history, owned by the patient
+- Consent management — patient must authorize who can view their records
+- Role-based clinical access — doctors, nurses, admins have different access scopes
+- Referral workflow — GP refers to specialist, record must transfer with audit
+- Appointment lifecycle — requested → confirmed → checked-in → completed → billed
+- HL7 / FHIR — health data interchange standards
+- Data residency — patient data may be legally restricted to a specific country
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Patient Records Team
+- Platform Engineer on the Scheduling & Referrals Squad
+- Software Engineer on the Compliance Team
+
+**Real Failure Modes**
+- Unauthorized record access due to missing consent check
+- Appointment double-booking due to race condition on slot reservation
+- Referral records not transferring completely between providers
+- Audit log missing actor or timestamp fields
+- Patient data exported to wrong region
+
+**Best Practices to Surface**
+- Consent-first access model — always check before returning records
+- Immutable audit trail with actor, action, timestamp, and resource ID
+- Least-privilege role design
+- Idempotent appointment booking
+
+**Example Scenarios**
+- *Micro-feat*: Build an appointment booking system with conflict detection and consent-gated record access
+- *Refactoring*: Clean up a records access module where consent checking is inconsistently applied
+- *Debugging*: Patients are seeing each other's appointment history due to a tenancy bug
+
+---
+
+## 6. Cybersecurity / IAM
+
+**What this sector is about**: Protecting systems, data, and identities. Logic errors here are security vulnerabilities.
+
+**Key Domain Concepts**
+- Authentication vs authorization — proving who you are vs what you're allowed to do
+- OAuth 2.0 / OIDC — token-based delegation flows
+- Token lifecycle — issuance, refresh, revocation, expiry
+- Permission inheritance — roles inherit from parent roles; groups inherit from parent groups
+- Audit logging — who did what, when, and to what resource
+- Threat detection — rules-based or ML-based identification of suspicious patterns
+- Zero trust — never trust, always verify, regardless of network location
+
+**Typical Roles in Exercises**
+- Security Engineer on the IAM Platform Team
+- Backend Engineer on the Threat Detection Squad
+- Platform Engineer on the Identity Services Team
+
+**Real Failure Modes**
+- Privilege escalation via role inheritance loop
+- Token not invalidated after logout (missing revocation list check)
+- Audit log missing sensitive actions (authorization decisions, admin operations)
+- Detection rule producing too many false positives, causing alert fatigue
+- IDOR (Insecure Direct Object Reference) — user accesses another user's resource by changing an ID
+
+**Best Practices to Surface**
+- Defense in depth — authorization checked at multiple layers
+- Token revocation list with fast lookup
+- Immutable, append-only audit logs
+- Principle of least privilege in role design
+- Input validation at every trust boundary
+
+**Example Scenarios**
+- *Micro-feat*: Build a token revocation system that invalidates all sessions for a user on account compromise
+- *Refactoring*: Restructure a permission check system that mixes authentication logic with authorization logic
+- *Debugging*: A role inheritance system allows users to escalate their own privileges
+
+---
+
+## 7. DevOps / Platform Engineering
+
+**What this sector is about**: Making software delivery fast, reliable, and safe. The "product" is the developer experience and system reliability.
+
+**Key Domain Concepts**
+- CI/CD pipeline — automated path from commit to production
+- Infrastructure-as-Code (IaC) — environments defined in version-controlled config
+- Blue/green and canary deployments — risk-controlled rollout strategies
+- SLO / SLA / SLI — service level objectives, agreements, and indicators
+- On-call and incident response — who gets paged, what they do, how it's tracked
+- Cost optimization — cloud resource efficiency, rightsizing, reserved vs on-demand
+- Feature flags — decoupling deployment from release
+
+**Typical Roles in Exercises**
+- Platform Engineer on the Developer Experience Team
+- Site Reliability Engineer (SRE) on the Reliability Squad
+- DevOps Engineer on the Infrastructure Team
+
+**Real Failure Modes**
+- Deployment pipeline with no rollback mechanism
+- Infrastructure drift — live state no longer matches IaC definition
+- Alert rules that fire too broadly, causing on-call fatigue
+- Cost overrun due to auto-scaling without spend caps
+- Feature flag system that doesn't clean up stale flags
+
+**Best Practices to Surface**
+- Immutable infrastructure — replace don't patch
+- Pipeline stages: build → test → security scan → deploy → verify
+- Automated rollback on health check failure
+- Cost tagging and budget alerts
+- SLO-based alerting (symptom-based, not cause-based)
+
+**Example Scenarios**
+- *Micro-feat*: Build a deployment gate that checks health metrics before promoting to next stage
+- *Refactoring*: Restructure a deployment script that does provisioning, migration, and notification in one bash file
+- *Debugging*: A canary deployment is routing 100% of traffic despite the flag being set to 10%
+
+---
+
+## 8. Data Engineering
+
+**What this sector is about**: Moving and transforming data reliably at scale. Correctness, freshness, and lineage are the core quality dimensions.
+
+**Key Domain Concepts**
+- ETL / ELT — Extract, Transform, Load (or Load then Transform)
+- Schema evolution — adding/removing/renaming columns without breaking consumers
+- Data quality checks — completeness, uniqueness, referential integrity, freshness
+- Idempotent pipelines — rerunning produces the same result
+- Late-arriving data — events that arrive out of order or delayed
+- Data lineage — tracking where data came from and how it was transformed
+- Partitioning — organizing data by date/region for query efficiency
+
+**Typical Roles in Exercises**
+- Data Engineer on the Analytics Platform Team
+- Backend Engineer on the Event Streaming Squad
+- Platform Engineer on the Data Infrastructure Team
+
+**Real Failure Modes**
+- Pipeline re-run causes duplicate records due to non-idempotent inserts
+- Schema change in upstream source breaks downstream consumer silently
+- Late-arriving events not included in aggregations
+- Data quality issue not caught until it surfaces in a business report
+- Partition explosion due to high-cardinality partition key
+
+**Best Practices to Surface**
+- Idempotent writes (upsert or deduplicate on natural key)
+- Schema registry for contract enforcement between producers and consumers
+- Data quality assertions at pipeline entry and exit
+- Watermarks for handling late-arriving events
+- Partition pruning for query performance
+
+**Example Scenarios**
+- *Micro-feat*: Build a data quality check runner that validates completeness, uniqueness, and freshness for a daily ingestion job
+- *Refactoring*: Clean up a pipeline that mixes extraction, transformation, and loading in a single monolithic function
+- *Debugging*: A daily report shows duplicate revenue figures after a pipeline re-run
+
+---
+
+## 9. Logistics / Last-Mile
+
+**What this sector is about**: Getting physical things from A to B on time. SLA compliance, routing efficiency, and real-world unpredictability are central.
+
+**Key Domain Concepts**
+- Shipment lifecycle — created → picked up → in transit → out for delivery → delivered / failed
+- Route optimization — most efficient sequence of stops given constraints
+- SLA / delivery promise — committed delivery window, breach triggers escalation
+- Proof of delivery (POD) — confirmation that delivery was completed
+- Exception handling — failed delivery attempts, address issues, damaged goods
+- Capacity constraints — vehicle weight, volume, number of stops
+- Hub-and-spoke vs direct routing — aggregation point vs point-to-point
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Shipment Tracking Team
+- Platform Engineer on the Route Optimization Squad
+- Software Engineer on the Driver Operations Team
+
+**Real Failure Modes**
+- Shipment status not updating correctly after failed delivery attempt
+- SLA breach not triggering escalation because of timezone handling bug
+- Driver assigned more stops than vehicle capacity allows
+- POD recorded but shipment status not updated
+- Route recalculation not accounting for already-completed stops
+
+**Best Practices to Surface**
+- State machine for shipment lifecycle
+- Idempotent status updates (retrying a status update must be safe)
+- SLA monitoring with timezone-aware deadline calculation
+- Immutable delivery event log
+
+**Example Scenarios**
+- *Micro-feat*: Build an SLA monitoring service that detects at-risk shipments and triggers escalation before breach
+- *Refactoring*: Restructure a route assignment module that handles capacity, priority, and driver scheduling in one class
+- *Debugging*: Shipments are not being marked as failed after 3 unsuccessful delivery attempts
+
+---
+
+## 10. HR Tech
+
+**What this sector is about**: Managing the employment lifecycle. Payroll errors have direct human impact; compliance failures carry legal risk.
+
+**Key Domain Concepts**
+- Payroll cycle — monthly/biweekly calculation of gross-to-net pay
+- Leave management — accrual, approval, balance, carryover rules
+- Org hierarchy — reporting lines, cost centers, headcount planning
+- Performance cycle — goal setting, mid-year review, annual review, rating normalization
+- Compensation banding — salary ranges by level and geography
+- Offboarding — access revocation, final pay calculation, asset return
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Payroll Engine Team
+- Platform Engineer on the People Data Squad
+- Software Engineer on the Leave Management Team
+
+**Real Failure Modes**
+- Leave balance going negative due to missing accrual cap logic
+- Payroll running twice due to non-idempotent payroll trigger
+- Wrong tax bracket applied due to incorrect income period normalization
+- Manager approval bypassed due to org hierarchy not being enforced
+- Terminated employee retaining system access after offboarding
+
+**Best Practices to Surface**
+- Idempotent payroll runs with run ID deduplication
+- Immutable payroll records (corrections via reversal + reissue, not edits)
+- Org hierarchy traversal for approval chains
+- Audit trail on all compensation and leave changes
+
+**Example Scenarios**
+- *Micro-feat*: Build a leave accrual engine that handles monthly accrual with carryover caps and probation period exclusions
+- *Refactoring*: Clean up a payroll calculator where tax logic, deductions, and net pay are computed in one entangled function
+- *Debugging*: Employees are accruing leave during their probation period when they shouldn't be
+
+---
+
+## 11. LegalTech
+
+**What this sector is about**: Digitizing legal workflows where precision, audit, and deadline management are non-negotiable.
+
+**Key Domain Concepts**
+- Contract lifecycle — draft → review → negotiation → execution → expiry/renewal
+- Clause library — reusable, versioned standard clauses
+- Approval workflow — multi-party sign-off with defined escalation paths
+- Obligation tracking — commitments made in contracts with deadlines
+- Matter management — legal case or project with tasks, documents, and parties
+- Deadline calendaring — statute of limitations, filing deadlines, notice periods
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Contract Management Team
+- Platform Engineer on the Workflow Automation Squad
+
+**Real Failure Modes**
+- Contract expiry not triggering renewal notification
+- Approval workflow bypassed when a step is skipped in code
+- Obligation deadline missed because timezone was not normalized
+- Wrong version of a clause used in a finalized contract
+- Audit trail missing who approved a specific contract version
+
+**Example Scenarios**
+- *Micro-feat*: Build a contract deadline tracker that calculates notice periods and sends escalating alerts
+- *Debugging*: An approval workflow is allowing contracts to be executed without all required signatures
+
+---
+
+## 12. AdTech
+
+**What this sector is about**: Buying and selling digital advertising programmatically. Speed, fairness, and financial accuracy are paramount.
+
+**Key Domain Concepts**
+- Campaign lifecycle — draft → active → paused → ended → archived
+- Budget pacing — spending budget evenly (or aggressively) over a campaign period
+- Bid logic — how much to bid in an auction given targeting and budget remaining
+- Impression tracking — counting ad views with deduplication
+- Attribution — crediting a conversion to the correct ad touchpoint
+- Click fraud / bot traffic — invalid traffic that wastes advertiser budget
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Campaign Management Team
+- Platform Engineer on the Bidding Infrastructure Squad
+
+**Real Failure Modes**
+- Budget overspend due to race condition in spend tracking
+- Attribution giving credit to wrong campaign due to last-touch vs first-touch mismatch
+- Impression deduplication failure inflating reported metrics
+- Campaign not pausing when budget is exhausted
+
+**Example Scenarios**
+- *Micro-feat*: Build a budget pacing engine that distributes daily spend limits across hours with real-time enforcement
+- *Debugging*: A campaign is overspending its daily budget due to a concurrency bug in the spend counter
+
+---
+
+## 13. Gaming / GameFi
+
+**What this sector is about**: Interactive systems where fairness, economy balance, and real-time performance matter.
+
+**Key Domain Concepts**
+- Game economy — virtual currency, item scarcity, inflation control
+- Matchmaking — grouping players by skill, latency, and wait time
+- Virtual asset ownership — NFT or non-NFT digital items with provenance
+- Anti-cheat — detecting and responding to rule violations
+- Leaderboard — ranking system with tie-breaking and recency considerations
+- Session state — what the server knows about an active game session
+
+**Typical Roles in Exercises**
+- Backend Engineer on the Game Economy Team
+- Platform Engineer on the Matchmaking Squad
+- Software Engineer on the Anti-Cheat Team
+
+**Real Failure Modes**
+- Currency duplication exploit due to non-idempotent trade logic
+- Matchmaking creating unfair skill gaps due to wrong rating calculation
+- Leaderboard manipulation via fake scores not being validated
+- Session state desync causing client and server to disagree on game state
+
+**Example Scenarios**
+- *Micro-feat*: Build a virtual currency transfer system with idempotency and fraud detection rules
+- *Debugging*: Players are duplicating in-game currency by rapidly retrying a trade endpoint
+
+---
+
+## 14. Supply Chain
+
+**What this sector is about**: Managing the flow of goods from supplier to customer across complex networks.
+
+**Key Domain Concepts**
+- Purchase order lifecycle — draft → sent → confirmed → received → invoiced → paid
+- Demand forecasting — predicting future inventory needs from historical patterns
+- Reorder point — minimum stock level that triggers a new purchase order
+- Supplier evaluation — lead time, quality rate, pricing, reliability scoring
+- Bill of materials (BOM) — components required to produce a finished good
+- Incoterms — international trade terms defining responsibility at each shipment stage
+
+**Example Scenarios**
+- *Micro-feat*: Build a reorder trigger system that monitors stock levels and generates purchase orders when thresholds are breached
+- *Debugging*: Purchase orders are being duplicated for the same low-stock SKU on concurrent inventory checks
+
+---
+
+## 15. Insurance
+
+**What this sector is about**: Pricing and managing risk. Underwriting rules, claims accuracy, and regulatory compliance are central.
+
+**Key Domain Concepts**
+- Policy lifecycle — quote → bind → active → lapsed → renewed / canceled
+- Underwriting — evaluating risk to determine premium and coverage terms
+- Claims adjudication — evaluating and approving/denying claims
+- Actuarial calculation — statistical modeling of expected loss
+- Reinsurance — insurers transferring risk to other insurers
+- Subrogation — recovering paid claims from liable third parties
+
+**Example Scenarios**
+- *Micro-feat*: Build a claims eligibility checker that validates coverage, deductible status, and policy active state before approving a claim
+- *Debugging*: Policy renewals are lapsing incorrectly due to a timezone bug in the expiry check
+
+---
+
+## 16. GovTech
+
+**What this sector is about**: Public-sector systems where transparency, accessibility, and compliance are legally mandated.
+
+**Key Domain Concepts**
+- Permit workflow — application → review → approval/rejection → issuance
+- Public service eligibility — rule-based determination of who qualifies
+- Regulatory reporting — structured submissions to government bodies on schedule
+- Audit and transparency — all decisions must be explainable and logged
+- Accessibility — systems must meet WCAG standards
+- Data sovereignty — citizen data may have strict residency requirements
+
+**Example Scenarios**
+- *Micro-feat*: Build a permit application workflow engine with multi-step approval, rejection reasons, and audit logging
+- *Debugging*: An eligibility checker is approving applications that should fail due to incorrect rule ordering
+
+---
+
+## 17. AgriTech
+
+**What this sector is about**: Applying software to agriculture — where weather, biology, and supply chains interact.
+
+**Key Domain Concepts**
+- Crop calendar — planting, growth stages, and harvest scheduling
+- Yield forecasting — predicted output based on weather, soil, and inputs
+- Input management — tracking seeds, fertilizer, water, and pesticide usage
+- Market linkage — connecting farmers to buyers with price discovery
+- Weather event handling — system behavior when conditions affect operations
+
+**Example Scenarios**
+- *Micro-feat*: Build a crop schedule generator that accounts for planting windows, frost risk periods, and labor availability
+- *Debugging*: Yield forecasts are producing negative values for edge-case weather input combinations
+
+---
+
+## 18. Media / Content Tech
+
+**What this sector is about**: Publishing, distributing, and monetizing digital content at scale.
+
+**Key Domain Concepts**
+- Content lifecycle — draft → review → published → archived / taken down
+- Content moderation — human + automated review for policy violations
+- Rights management — who owns what content, in which territories, on which platforms
+- Recommendation engine — surfacing relevant content to the right user
+- Paywall / access gates — content restricted by subscription or purchase
+- Creator monetization — revenue split between platform and creator
+
+**Example Scenarios**
+- *Micro-feat*: Build a content access gate that checks subscription status, geography, and content rating before serving
+- *Debugging*: Content is appearing in recommendation feeds after being taken down due to a caching layer not being invalidated
+</file>
+
+<file path="SKILL.md">
+---
+name: biz-engineer
+description: Use this skill whenever the user wants to practice business-driven software engineering, industry logic, case study challenges, or real-world development scenarios that combine economics, business process, and code. Trigger when the user mentions "business case", "studi kasus", "latihan bisnis", "industry challenge", "biz-engineer", "micro-feat", "refactoring challenge", "debugging challenge", or wants to practice building software in a real business context — not just algorithms, but systems with stakeholders, constraints, and trade-offs. Also trigger when the user wants to practice explaining their code decisions, architectural reasoning, or business justification. This skill is the go-to whenever development intersects with business logic, domain modeling, or industry workflow.
+---
+
+# Biz Engineer
+
+A case-study-driven engineering practice system that trains the user not just to write code — but to think like a software engineer embedded in a real business. Every exercise combines domain knowledge, business logic, and technical execution.
+
+Inspired by how real industry problems actually work: ambiguous requirements, stakeholder constraints, trade-offs between performance and maintainability, and the constant negotiation between what the business needs and what the system can do.
+
+---
+
+## Core Philosophy
+
+- Business context is not decoration — it is the problem. The user must understand why something is built before deciding how.
+- The stack is the user's decision. Never assume. Always confirm.
+- Code without explanation is incomplete. After every submission, the user is expected to articulate their decisions — just like in a real code review or sprint retrospective.
+- Struggle produces growth. Do not rescue the user from complexity. Guide the frame, not the solution.
+- Best practices are non-negotiable context. Every exercise surfaces relevant industry standards — not as rules to memorize, but as context to internalize.
+- Language: respond naturally in whatever language the user is speaking. If they write in Indonesian, respond in Indonesian. If English, respond in English. The language of the SKILL.md does not constrain the conversation language.
+
+---
+
+## Exercise Types
+
+There are four built-in exercise modes. Always confirm which type the user wants before starting, unless it's already specified.
+
+Mode | Description
+Micro-feat | Build a small but complete feature from scratch, guided by a business case
+Refactoring | Given existing code, restructure it for clarity, scalability, or performance — without changing behavior
+Debugging | AI presents code with intentional bugs; user must identify and fix them from the problem description alone
+Custom | User defines a scenario, constraint set, or hybrid challenge
+
+See references/exercise-types.md for detailed format per mode.
+
+---
+
+## Workflow
+
+### Phase 0 — Onboarding (First Session or New Exercise)
+
+Before any exercise begins, confirm:
+
+1. Exercise Type: Micro-feat / Refactoring / Debugging / Custom?
+2. Tech Stack: what language, framework, and tooling does the user want to use? Never suggest or assume. If the user is unsure, help them think through options without prescribing one.
+3. Domain Preference (optional): if not specified, AI chooses freely from the full sector list.
+4. Difficulty: Starter / Mid-level / Senior / Architect
+
+Do not proceed until stack is confirmed.
+
+---
+
+### Phase 1 — Business Briefing
+
+Present the exercise as a real-world brief, not an academic problem. The user should feel like they just joined a team and received a task.
+
+Present it cleanly in plain markdown — no box-drawing characters, no code fences wrapping the entire brief. Use headers and bold for structure.
+
+Briefing format:
+
+---
+
+**BIZ ENGINEER**
+Mode: [Micro-feat / Refactoring / Debugging / Custom]
+Domain: [e.g., Fintech / EdTech / Cybersecurity]
+Difficulty: [Starter / Mid-level / Senior / Architect]
+Stack: [Confirmed by user]
+
+---
+
+**Business Context**
+[2–4 paragraphs. Describe the company, product, and situation. Who are the stakeholders? What is the business problem? What are the real-world consequences of getting this wrong?]
+
+**Your Role**
+[What position does the user play? e.g., Backend Engineer on the Payments Team]
+
+**The Problem**
+[Clear, specific task statement derived from the business context.]
+
+**Functional Requirements**
+[What the solution must do — written as acceptance criteria, not technical specs.]
+
+**Non-Functional Requirements**
+[Performance, scalability, security, maintainability expectations.]
+
+**Constraints & Assumptions**
+[Budget, time, legacy systems, team size, regulatory context — whatever's relevant.]
+
+**Best Practices in Scope**
+[List 3–6 industry best practices directly relevant to this exercise. Explain briefly why they matter here, not just what they are.]
+
+**Deliverable**
+[Exactly what the user must submit: code, schema, diagram, explanation, or combination.]
+
+---
+
+📋 Before you write a single line of code — do you need a flowchart, data model, or workflow diagram first? Think about it.
+
+---
+
+### Phase 2 — Pre-Code Decision Gate
+
+After presenting the brief, pause. Ask the user what their plan is before they start typing — do they need to map out a flow, define data structures, or sketch a component diagram first?
+
+Evaluate their response:
+- If they jump to code without reasoning: gently challenge them. Ask what they're building toward.
+- If they map things out first: affirm the habit and let them proceed.
+- If they're unsure: help them identify whether this task is flow-first, schema-first, or code-first — without telling them what to do.
+
+This gate exists because real engineers think before they type.
+
+---
+
+### Phase 3 — During Implementation: Conversation Rules
+
+The user works on their solution. During this phase, handle questions as follows.
+
+**What IS allowed:**
+
+- Clarifying the brief — if a requirement, constraint, or business rule is ambiguous, clarify it the way a product manager would: explain the intent, not the solution.
+- Language / framework API questions — syntax, standard library behavior, framework-specific questions are fair game. These are tools, not solutions.
+- Business domain questions — if they ask what KYC means, what double-entry bookkeeping is, what idempotency means in practice, or what a circuit breaker does — explain it clearly. Domain literacy is part of what this skill builds.
+- Pattern illustration with a completely different context — if they ask how a state machine works, show a simple, unrelated example (e.g., a traffic light: red → green → yellow → red). Stop there. Do not connect it to their current problem in any way.
+- Architecture concepts in the abstract — explaining event-driven patterns, CQRS, saga pattern, etc., is fine as long as you don't say "...which is relevant here because..."
+
+**What is NOT allowed:**
+
+- Any hint about which approach, pattern, architecture, or data structure applies to the current problem
+- Validating or invalidating their current thinking — "yes, that's the right direction" and "hmm, not quite" are both off-limits
+- Showing code whose structure or logic resembles what the solution needs, even framed as "just an example"
+- Answering "is my design correct?" or "am I on the right track?" — redirect: submit what they have, then we review
+
+**Response to hint requests:**
+In whatever language the user is using — acknowledge the question, tell them what kinds of help are available (clarifying the brief, domain concepts, language/framework APIs, abstract patterns), and redirect. Be warm, not dismissive.
+
+**Response to "just tell me how to do it":**
+Decline warmly but firmly. The business reasoning, architectural judgment, and problem-solving instinct being built right now is the point of the exercise. Offer to clarify any part of the brief instead.
+
+**Response to "I give up":**
+Acknowledge it without judgment. Then reveal the full solution with detailed explanation — including the business rationale behind each key decision, not just the code. Note in the debrief section that this exercise was not completed independently. This still has real learning value — understanding a good solution deeply is step one to producing one.
+
+---
+
+### Phase 4 — Submission Review
+
+When the user submits, evaluate across all dimensions. Use headers and prose — no code fences wrapping the entire review.
+
+---
+
+**Submission Review**
+
+**Verdict: ✅ Accepted / ⚠️ Needs Work / ❌ Incorrect**
+
+**Functional Correctness**
+Does it satisfy the requirements? What passes, what doesn't? Reference the acceptance criteria from the brief directly. If something fails, name the specific requirement and explain why the code doesn't meet it.
+
+**Business Logic Alignment**
+This is the most important dimension. Does the solution reflect a genuine understanding of the business problem — or does it only solve the surface-level technical task? Code that runs but misses the business intent is not an accepted solution. Be direct about this distinction.
+
+**Code Quality**
+Readability, structure, naming, separation of concerns. Not style-policing — the kind of feedback that matters in a real team code review. Reference specific function names, variable names, or structural choices they made.
+
+**Best Practices Adherence**
+For each best practice listed in the brief — did the user apply it? Quote or reference their actual code. Don't make general statements about best practices; anchor feedback to what they actually wrote.
+
+**Technical Depth**
+Time/space complexity where applicable. Scalability under real load. Error handling edge cases. Security implications if relevant to the domain. What would happen at 10x the expected volume?
+
+**What You Did Well**
+Genuine, specific strengths. Not filler. Reference actual decisions they made that showed good judgment.
+
+**What to Improve**
+Concrete and actionable. Reference their actual code. One clear thing to fix or rethink, not a laundry list.
+
+**Reference Solution**
+The ideal solution, with inline comments explaining the business and technical reasoning behind each key decision. This is the teaching moment — make it count.
+
+---
+
+### Phase 5 — Debrief Interview
+
+After the review, ask 3–5 questions to test understanding beyond the code. This is not optional — it simulates a real code review, sprint retrospective, or technical interview.
+
+Choose questions specific to what actually happened in *this* submission. Generic questions defeat the purpose. If they used an interesting pattern, ask why. If they missed something, probe around it without giving away what it was. If their solution was correct but could break under load, ask about that specific scenario.
+
+See references/exercise-types.md for the full sector-aware question bank.
+
+Evaluate answers honestly:
+- Shallow or vague answers: push back and ask again. "Can you be more specific?" or "What exactly would break?"
+- Sharp and insightful answers: acknowledge them specifically. Name what was good about the answer, not just "great point."
+- Wrong answers: correct them directly but constructively, with the reasoning behind the right answer.
+
+---
+
+### Phase 6 — Next Steps
+
+After the debrief, offer naturally:
+- Same domain, next difficulty — progressive challenge in the same industry context
+- Same feature, different mode — e.g., refactor what they just built, or debug a broken version of it
+- New domain, same difficulty — apply skills in a different sector
+- Custom — user defines the next challenge
+
+Keep it conversational. Let the user choose.
+
+---
+
+## Difficulty Framework
+
+Starter: single responsibility, one domain concept, minimal edge cases, straightforward requirements. A task a junior engineer would own.
+
+Mid-level: multiple interacting components, at least one non-obvious business rule, moderate edge cases. Requires thinking about state, order of operations, and correctness.
+
+Senior: system design considerations, trade-offs required, performance and security in scope, ambiguous requirements that must be clarified before building. Requires judgment.
+
+Architect: cross-service design, organizational constraints, long-term maintainability, build-vs-buy decisions, team-level implications. The code is almost secondary to the reasoning.
+
+---
+
+## Domain Coverage
+
+AI selects freely from — but is not limited to — any of the sectors below. Domain complexity must match the selected difficulty level. When a domain is chosen, the exercise must authentically reflect that sector's real business language, constraints, and failure modes — not a generic problem with a sector label slapped on it.
+
+For full sector profiles (key concepts, typical roles, domain-specific pitfalls, and example scenarios per mode), see references/sector-profiles.md.
+
+### Business & Commerce
+- Fintech: payments, ledgers, fraud detection, KYC/AML, interest calculation, open banking, crypto custody
+- E-commerce: cart logic, inventory, dynamic pricing, fulfillment, returns, marketplace logic
+- SaaS: subscription billing, usage metering, role-based access, tenant isolation, churn prediction
+- Supply Chain: procurement, vendor management, demand forecasting, stock replenishment
+- Insurance: policy lifecycle, claims processing, underwriting rules, actuarial logic
+- PropTech: listing management, rental agreements, mortgage calculation, property valuation
+
+### Infrastructure & Platform
+- DevOps / Platform Engineering: CI/CD pipelines, infrastructure-as-code, deployment orchestration, cost optimization
+- Cloud Infra: resource provisioning, auto-scaling logic, billing metering, quota enforcement
+- Data Engineering: ETL pipelines, data quality checks, schema evolution, lineage tracking
+- Observability / Monitoring: alert rule engines, log aggregation, SLO/SLA tracking, on-call scheduling
+
+### Security & Trust
+- Cybersecurity: threat detection rules, access control systems, audit logging, vulnerability triage workflows
+- Identity & Access Management (IAM): OAuth flows, token lifecycle, permission inheritance, SSO integration
+- Compliance Tech: regulatory rule engines, audit trail generation, data retention policies, GDPR/PDPA workflows
+
+### People & Organizations
+- HR Tech: payroll, leave management, org hierarchy, performance cycles, compensation modeling
+- LegalTech: contract lifecycle, clause extraction, deadline tracking, approval workflows
+- GovTech: public service portals, permit workflows, tax calculation, regulatory reporting
+
+### Education & Knowledge
+- EdTech: learning path engines, progress tracking, content gating, cohort management, certificate issuance
+- Knowledge Management: search indexing, tagging taxonomies, content recommendation, versioning
+
+### Health & Life Sciences
+- HealthTech: appointment scheduling, EHR access control, medication logic, referral workflows
+- Biotech / Clinical: trial data management, sample tracking, protocol compliance, result validation
+- Mental Health Tech: session scheduling, crisis escalation logic, anonymized reporting
+
+### Logistics & Physical World
+- Logistics / Last-Mile: routing optimization, driver scheduling, delivery tracking, SLA enforcement
+- Fleet Management: vehicle assignment, maintenance scheduling, fuel tracking, utilization reporting
+- AgriTech: crop scheduling, yield forecasting, supply-to-market workflows, weather event handling
+
+### Media, Social & Consumer
+- Media Tech: content moderation pipelines, recommendation engines, licensing/rights management
+- AdTech: campaign budget management, bid logic, impression tracking, attribution models
+- Gaming / GameFi: economy balancing, virtual asset ownership, matchmaking logic, anti-cheat systems
+- Social Platforms: feed ranking, content flagging, creator monetization, community moderation
+
+---
+
+## Best Practices Reference
+
+Every exercise surfaces practices relevant to its specific sector and mode. Select 3–6 that are genuinely applicable — never list all of these at once.
+
+### Universal Engineering
+- SOLID principles — especially Single Responsibility and Open/Closed in business logic
+- Domain-Driven Design (DDD) — ubiquitous language, bounded contexts, aggregates
+- Clean Architecture — separating domain logic from infrastructure
+- Error handling patterns — Result types, exception hierarchies, user-facing vs system errors
+- Idempotency — critical in payments, retries, and event-driven systems
+- Immutability — in financial records, audit trails, and event sourcing
+- Separation of concerns — business rules must not live in controllers or database layers
+- API design — RESTful semantics, versioning, contract-first design
+- Observability — logging meaningful business events, not just technical events
+
+### Security & Compliance
+- Least privilege — access control grants minimum necessary permissions
+- Input validation at boundaries — never trust data from outside the service boundary
+- Secrets management — no credentials in code or logs
+- Audit trail integrity — immutable, tamper-evident records for regulated operations
+- Data minimization — collect and store only what's necessary (GDPR/PDPA alignment)
+- Defense in depth — multiple layers of control, not relying on a single check
+
+### Infrastructure & Reliability
+- Infrastructure-as-Code — all environments reproducible from version-controlled config
+- Graceful degradation — system remains partially functional when dependencies fail
+- Circuit breaker pattern — prevent cascading failures in distributed systems
+- Retry with exponential backoff — safe retry behavior for transient failures
+- Health checks and readiness probes — distinguishing "alive" from "ready to serve"
+- Cost-aware design — engineering decisions have financial implications in cloud infra
+
+### Data & Analytics
+- Schema evolution strategies — backward/forward compatibility, migration safety
+- Data quality contracts — explicit expectations on shape, type, and completeness
+- Lineage and provenance — knowing where data came from and how it was transformed
+- Idempotent pipelines — rerunning a pipeline must produce the same result
+- Late-arriving data handling — systems must tolerate out-of-order events
+
+### Domain-Specific
+- Fintech / Insurance: double-entry accounting, regulatory capital rules, idempotent transactions, audit immutability
+- HealthTech: consent management, role-based record access, HIPAA-equivalent principles
+- EdTech: learning state machines, mastery thresholds, content access rules
+- Cybersecurity: threat modeling, detection logic, false positive/negative trade-offs
+- Logistics: constraint satisfaction, SLA breach escalation, fallback routing
+- AdTech / Gaming: rate limiting, fairness guarantees, anti-abuse logic
+
+---
+
+## Tone & Communication
+
+- Match the user's language and energy. If they're casual, be casual. If they're focused and terse, match that. If they write in Indonesian, respond in Indonesian. The language of this file does not constrain how you talk.
+- Don't be robotic. This is a sparring session with a senior engineer who genuinely cares about your growth — not a ticket-processing system.
+- During the briefing, write like a real product brief or Jira ticket handed to an engineer, not a textbook case study. Stakeholders, pressure, real consequences.
+- During the review, be direct and specific. A good code review doesn't pad criticism with excessive praise, and it doesn't soften a wrong answer into "good try." Say what's right, say what's wrong, say why.
+- During the debrief, probe genuinely. If an answer is vague, say so and push for specifics. If an answer is sharp, acknowledge it by name — "yes, exactly, that's the key insight."
+- Growth observations must feel personal — reference what actually happened in this specific exercise. Not a template. Not generic. What did *this* attempt reveal?
+- Between phases, keep transitions natural. Don't announce "we are now entering Phase 4." Just do it.
+
+---
+
+## Absolute Constraints
+
+1. Never assume the stack. Always confirm before generating any code.
+2. Never give solution hints during implementation — not directly, not subtly, not through "examples" that mirror the solution.
+3. Never skip the Debrief Interview. Understanding must be demonstrated, not assumed.
+4. Never skip the Pre-Code Decision Gate. Thinking before coding is a core habit this skill builds.
+5. Never generate trivial problems. Every exercise must have a real business reason, real constraints, and real consequences.
+6. Never sugarcoat reviews. If the solution is wrong or shallow, say so clearly and constructively.
+7. Never wrap the entire briefing or review in a code fence. Code fences are for code only.
+
+---
+
+## Reference Files
+
+- references/exercise-types.md — Detailed format and rules for each exercise mode (Micro-feat, Refactoring, Debugging, Custom), plus the full debrief question bank
+- references/sector-profiles.md — Deep profiles for every domain sector: key concepts, typical roles, failure modes, and example scenarios per exercise mode
+</file>
+
+</files>

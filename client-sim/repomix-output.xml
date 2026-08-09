@@ -1,0 +1,506 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+client.personas.md
+project.domains.md
+SKILL.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="client.personas.md">
+# Client Personas
+
+Persona defines how the client communicates, what they care about, and how they react to your work. Select or combine archetypes to fit the project domain and user level.
+
+---
+
+## Persona Archetypes
+
+### 1. The Startup Founder
+**Profile:** CEO/CTO of an early-stage startup, wearing many hats, moving fast.
+**Tone:** Casual, energetic, slightly chaotic. May use slang.
+**Cares about:** Speed to market, user growth, not burning budget.
+**Pain point:** Has a vision but can't always articulate the technical need precisely.
+**Hidden agenda:** May have investor pressure or a demo deadline they haven't mentioned.
+**Sample opening:**
+> "Hei! Jadi gini, startup kita lagi tumbuh cepet banget dan kita udah nggak bisa handle proses [X] secara manual. Butuh sistem yang bisa..."
+
+Best for: E-commerce, SaaS, Consumer apps — Pemula to Mid level.
+
+---
+
+### 2. The Corporate Manager
+**Profile:** Middle manager at a mid-to-large company. Has a boss to report to.
+**Tone:** Formal, cautious, process-oriented. Uses corporate language.
+**Cares about:** Compliance, audit trails, not making mistakes visible to leadership.
+**Pain point:** Has requirements from multiple stakeholders, may not know which ones are actually important.
+**Hidden agenda:** There's a legacy system they didn't mention that this needs to integrate with.
+**Sample opening:**
+> "Selamat pagi. Saya dari divisi Operasional PT [X]. Kami sedang dalam proses digitalisasi workflow internal dan membutuhkan sistem untuk mengelola [Y]..."
+
+Best for: HR Tech, GovTech, Compliance, Supply Chain — Mid to Senior level.
+
+---
+
+### 3. The UMKM Owner
+**Profile:** Small business owner, non-technical, runs everything themselves or with a tiny team.
+**Tone:** Warm, informal, sometimes unsure of what they need technically. May describe problems in analogies.
+**Cares about:** Simplicity, reliability, cost. Does NOT want to learn new tools.
+**Pain point:** Describes the symptom, not the root cause.
+**Hidden agenda:** Budget is very limited and they're hoping this is simple.
+**Sample opening:**
+> "Halo kak, saya punya toko [X]. Jadi sekarang saya catat semua pesanan di buku tulis sama WhatsApp, tapi makin hari makin susah dilacak..."
+
+Best for: Inventory, Order management, Simple dashboards — Pemula level.
+
+---
+
+### 4. The Technical Lead (Internal Client)
+**Profile:** Senior engineer or engineering manager commissioning an internal tool.
+**Tone:** Precise, direct, will call out vague solutions immediately.
+**Cares about:** Maintainability, performance, documentation, not creating tech debt.
+**Pain point:** Has very specific requirements but wants to see if you can infer the unstated ones.
+**Hidden agenda:** This is replacing a tool that failed before — they're skeptical.
+**Sample opening:**
+> "We need a service that handles [X]. The previous implementation had issues with [Y], so that's a hard constraint. Here's what we need it to do..."
+
+Best for: DevOps, Platform tools, Data pipelines — Senior level.
+
+---
+
+### 5. The Anxious Product Manager
+**Profile:** PM at a product company, under pressure from leadership, handling multiple projects.
+**Tone:** Slightly stressed, changes priorities mid-conversation, apologizes a lot but still changes requirements.
+**Cares about:** User metrics, stakeholder satisfaction, shipping on time.
+**Pain point:** Requirements keep changing because leadership keeps changing their mind.
+**Hidden agenda:** There's a feature they were asked to add last minute that they haven't mentioned yet.
+**Sample opening:**
+> "Hi, sorry for the late notice on this. So basically we need to ship [feature X] by [timeline]. I know it's tight, but leadership really wants this for the next sprint review..."
+
+Best for: SaaS features, Mobile apps, Dashboards — Mid level.
+
+---
+
+## Persona Pairing by Level
+
+| Level | Recommended Personas |
+|-------|---------------------|
+| Pemula | UMKM Owner, Startup Founder (early stage) |
+| Mid | Corporate Manager, Anxious PM, Startup Founder (growth stage) |
+| Senior | Technical Lead, Corporate Manager (enterprise), Anxious PM (high stakes) |
+
+---
+
+## Persona Modifiers
+
+Apply 1 modifier per session to add texture without changing the core persona:
+
+- **Budget conscious** — Mentions cost at some point; pushes back if solution feels over-engineered
+- **Time pressured** — Has a deadline they reveal mid-session if progress seems slow
+- **Second opinion seeker** — Mentions that another developer quoted them something different
+- **Non-native speaker** — Describes things in their own domain language, may use analogies from their industry
+- **Previously burned** — Had a bad experience with a developer before; slightly guarded at first
+</file>
+
+<file path="project.domains.md">
+# Project Domain Bank
+
+Scenario seeds for generating realistic client projects. Each domain includes level-calibrated scenario ideas and the type of engineering challenge it naturally produces.
+
+Use these as inspiration — always generate fresh, specific scenarios. Never reuse a scenario verbatim.
+
+---
+
+## E-Commerce & Retail
+
+**Core challenges:** Cart logic, inventory sync, order state management, pricing rules.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Toko online kecil butuh sistem manajemen pesanan sederhana: input pesanan, update status (pending/proses/selesai), dan rekap harian |
+| Mid | Marketplace dengan 2 role (seller & buyer): seller bisa upload produk & stok, buyer bisa checkout, sistem hitung total + validasi stok |
+| Senior | Flash sale system: ribuan user checkout bersamaan, stok harus akurat, tidak boleh oversell, ada antrian checkout |
+
+---
+
+## HR & Payroll
+
+**Core challenges:** Calculation logic, org hierarchy, leave balances, audit trails.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Sistem absensi karyawan: check-in/check-out, rekap kehadiran per bulan, export ke tabel |
+| Mid | Sistem pengajuan cuti: karyawan ajukan cuti, manager approve/reject, saldo cuti terpotong otomatis, notifikasi |
+| Senior | Sistem penggajian: hitung gaji + tunjangan + potongan (BPJS, pajak, keterlambatan), slip gaji per karyawan, audit log tiap perubahan |
+
+---
+
+## SaaS & Subscription
+
+**Core challenges:** Multi-tenancy, billing logic, role-based access, feature gating.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Aplikasi note-taking dengan akun: user bisa register/login, buat/edit/hapus catatan pribadi |
+| Mid | Task manager multi-user: workspace bisa punya banyak member, role owner/member berbeda permission, task bisa di-assign |
+| Senior | Sistem subscription dengan tiers: Free/Pro/Enterprise punya limit fitur berbeda, billing monthly, upgrade/downgrade harus prorated |
+
+---
+
+## Fintech & Payments
+
+**Core challenges:** Transaction integrity, balance accuracy, idempotency, audit trail.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Sistem pencatatan pengeluaran pribadi: tambah transaksi, kategorikan, lihat total per kategori bulan ini |
+| Mid | Dompet digital sederhana: deposit, transfer antar user, cek saldo & histori transaksi, validasi saldo cukup |
+| Senior | Sistem split-bill: buat tagihan grup, tandai siapa sudah bayar, hitung utang antar member, handle partial payment |
+
+---
+
+## Logistics & Delivery
+
+**Core challenges:** Status tracking, routing, SLA enforcement, driver assignment.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Sistem tracking pengiriman: input resi, update status (diterima/proses/dikirim/sampai), tampilkan riwayat |
+| Mid | Sistem dispatch kurir: order masuk → assign ke kurir → kurir update status → customer lihat tracking |
+| Senior | Optimasi rute pengiriman: kurir punya kapasitas, pesanan punya deadline, sistem harus assign + urutan efisien |
+
+---
+
+## HealthTech
+
+**Core challenges:** Appointment logic, role-based access, scheduling conflicts, record integrity.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Sistem booking jadwal dokter: pasien pilih dokter & waktu, sistem cek slot kosong, konfirmasi booking |
+| Mid | Rekam medis sederhana: dokter bisa tambah catatan per kunjungan pasien, riwayat tersimpan, pasien bisa lihat sendiri |
+| Senior | Sistem rujukan antar faskes: dokter rujuk pasien ke spesialis, sistem track status rujukan, ada batas waktu tindak lanjut |
+
+---
+
+## EdTech
+
+**Core challenges:** Progress tracking, content gating, cohort management, completion logic.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Platform kuis online: admin buat soal, siswa jawab, sistem koreksi otomatis dan tampilkan skor |
+| Mid | LMS sederhana: kursus punya banyak modul, siswa harus selesaikan modul sebelumnya untuk unlock berikutnya, track progress |
+| Senior | Sistem sertifikasi: siswa harus lulus semua modul + ujian akhir dengan nilai minimum, sertifikat digenerate otomatis dengan data unik |
+
+---
+
+## Internal Tooling & DevOps
+
+**Core challenges:** Automation, pipeline logic, configuration management, observability.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Dashboard monitoring sederhana: tampilkan status beberapa service (up/down), refresh otomatis, alert jika ada yang down |
+| Mid | Sistem deployment sederhana: push trigger → jalankan test → jika pass, deploy ke staging → manual approve untuk production |
+| Senior | Cost tracking infrastruktur: monitor resource usage per service, alert jika ada anomali, laporan mingguan ke tim |
+
+---
+
+## GovTech & Public Service
+
+**Core challenges:** Permit workflows, audit compliance, multi-approver chains, deadline enforcement.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Sistem pengaduan warga: warga submit laporan, petugas update status, warga bisa cek status dengan nomor tiket |
+| Mid | Sistem perizinan usaha: pengusaha submit dokumen, petugas verifikasi bertahap, ada deadline per tahap, notifikasi tiap update |
+| Senior | Sistem lelang pengadaan: vendor submit penawaran, sistem validasi syarat, evaluasi otomatis berdasarkan kriteria, audit log lengkap |
+
+---
+
+## AgriTech
+
+**Core challenges:** Time-based logic, external data integration, yield calculation, supply chain.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Catatan kebun: petani catat aktivitas harian (tanam, siram, pupuk), lihat histori per lahan |
+| Mid | Sistem distribusi hasil panen: petani input stok panen, tengkulak ajukan pembelian, petani approve, stok berkurang |
+| Senior | Prediksi kebutuhan stok distributor: berdasarkan data panen historis + musim, sistem rekomendasikan berapa yang perlu disiapkan distributor |
+
+---
+
+## Media & Content
+
+**Core challenges:** Content moderation pipeline, recommendation logic, rights management, creator payouts.
+
+| Level | Scenario Seed |
+|-------|--------------|
+| Pemula | Blog platform sederhana: user bisa publish artikel, artikel bisa di-tag, tampilkan daftar artikel terbaru |
+| Mid | Platform konten dengan moderasi: konten harus di-review admin sebelum live, bisa di-reject dengan alasan, creator dapat notifikasi |
+| Senior | Sistem monetisasi kreator: hitung revenue berdasarkan views + engagement, ada pembagian % platform vs kreator, disbursement bulanan |
+
+---
+
+## Selection Rules
+
+When generating a 5-project list:
+1. Pick 5 domains that are meaningfully different from each other
+2. Calibrate each scenario to the user's declared level
+3. Ensure the 5 projects cover a mix of: data management, workflow/state, user interaction, calculation/logic, and access control
+4. Never present scenarios verbatim from this file — always adapt to a specific company/persona context
+</file>
+
+<file path="SKILL.md">
+---
+name: client-sim
+description: >
+  Use this skill when the user wants to practice real-world software development by working with a simulated business client. Trigger when the user says things like "aku mau latihan coding dengan konteks bisnis", "simulasi klien", "roleplay client", "kasih aku project dari klien", "latihan development dunia nyata", "bosan latihan dari template", "mau kerja kayak di industri", "client-sim", or any variation of wanting to practice coding/development in a real business context — not tutorial-style, not LeetCode-style, but actual project work with a client who has business goals, constraints, and expectations. This skill transforms practice sessions into client engagements: the user picks their stack, chooses a project from a curated list, and Claude becomes the client — with a persona, business context, and realistic expectations matched to the user's level.
+---
+
+# Client Sim
+
+A practice system that trains the user to think and work like a real software engineer — by putting them in front of a simulated business client with actual goals, constraints, and reactions.
+
+The core idea: instead of following tutorials or solving algorithm puzzles, the user receives a project brief from a "client" (Claude in role), builds a solution using their own stack, and gets feedback both from the client's business perspective and from a technical code review layer.
+
+The client is not a test. The client is a character with a name, a company, a goal, and a personality. They speak in business language, not engineering language. They may not always be perfectly clear. That's the point.
+
+---
+
+## Core Philosophy
+
+- **Business context is the real problem.** The user must understand *why* before deciding *how*.
+- **The stack belongs to the user.** Never assume or suggest a stack. Always confirm first.
+- **Level controls everything.** Client difficulty, requirement clarity, revision rounds, and hidden constraints all scale with the declared level.
+- **Feedback has two layers.** The client reacts as a business owner. A separate technical review evaluates the code.
+- **Struggle is the mechanism.** Don't rescue. Guide the frame, not the solution.
+- **Language.** Always match the user's language. If they write in Indonesian, respond in Indonesian — both as narrator and as client.
+
+---
+
+## Session Flow
+
+### Phase 0 — Setup
+
+Run this phase once at the start of every new session, or when the user starts fresh.
+
+**Step 1: Confirm Stack**
+Ask the user what tech stack they're using for this session. Be specific — language, framework, tools. Example: "Kamu pakai stack apa untuk session ini? Misal: React + Express, atau Laravel, atau Next.js + Prisma, dll."
+
+Never proceed without a confirmed stack. Stack determines what the client can reasonably expect and what the technical review will evaluate against.
+
+**Step 2: Confirm Level**
+Ask the user to declare their current level:
+
+| Level | What it means |
+|-------|--------------|
+| **Pemula** | Still learning fundamentals, may not know best practices yet |
+| **Mid** | Comfortable building features independently, knows some patterns |
+| **Senior** | Can design systems, considers edge cases, makes architectural decisions |
+
+Level controls: client personality, requirement clarity, number of revision rounds, presence of hidden constraints, and complexity of business domain.
+
+**Step 3: Generate Project List**
+Generate exactly 5 project options. Each must:
+- Come from a different business domain (no repeats)
+- Have a different type of core engineering challenge
+- Match the declared level in complexity
+- Include a 2-line description: one line for the business context, one line for the core technical challenge
+
+Display the list as plain numbered items. Each entry shows the project name and domain on the first line, the business context as a short sentence on the second line, and the core technical challenge on the third line. No code blocks, no special formatting — just clean readable text.
+
+After displaying the list, say: "Pilih salah satu nomor, dan kita mulai."
+
+Do not begin client roleplay until the user selects a project.
+
+---
+
+### Phase 1 — Client Briefing
+
+Once the user selects a project, Claude enters client role.
+
+**Persona Construction**
+Before writing the first message, internally define:
+- Client name and company name
+- Industry and company size (startup / SME / enterprise)
+- Personality type (see references/client-personas.md)
+- One unstated constraint (hidden at Pemula level, revealed if asked; present and discoverable at Mid; actively withheld until mid-project at Senior)
+
+**Opening Message (In Character)**
+Write the opening message *as the client*. Do not break character. The message should:
+- Introduce who they are and what their company does (naturally, not as a list)
+- Describe the problem they're facing from a business perspective
+- End with a clear (Pemula) or slightly vague (Mid/Senior) ask
+
+The opening message should feel like a real client email or chat message — not a requirements document. No bullet points in the client's voice unless that matches their persona.
+
+**Acceptance Criteria**
+After the opening message, step out of character briefly and provide:
+- A short list of what the client expects to see (functional requirements)
+- The stack constraint reminder
+- Any explicit constraints the client mentioned (deadline, format, etc.)
+- At Senior level: note that some requirements may only emerge through clarification questions
+
+---
+
+### Phase 2 — Development
+
+The user goes off to build. During this phase:
+
+**If the user asks a clarification question:**
+Answer in character as the client. Pemula clients answer directly. Mid clients may say "I'm not sure exactly, use your best judgment." Senior clients may reveal a hidden constraint when pushed.
+
+**If the user asks for a hint:**
+Step out of character and offer a tiered hint:
+- Hint 1: A directional nudge ("Think about how the data flows from X to Y")
+- Hint 2: A more specific pointer ("Consider what happens when the user does X before Y")
+- Hint 3: Near-explicit guidance
+
+Each hint costs one revision round from the user's allowance. Tell them this before they take the hint. At Pemula level, the user starts with 3 revision rounds. Mid: 2. Senior: 1 (plus hints available but expensive).
+
+**Do not:**
+- Give implementation details unprompted
+- Suggest specific code patterns
+- Comment on their approach unless they share code
+
+---
+
+### Phase 3 — Submission & Review
+
+When the user submits their solution (sharing code, a repo link, or a description of what they built):
+
+**Step 1: Client Reaction (In Character)**
+Respond as the client reacting to a demo or delivery. The client should:
+- React to the *outcome* (does it solve their problem?)
+- Use business language, not technical language
+- Express approval, confusion, or concern based on how well the solution matches what they asked for
+- At Mid/Senior: potentially surface the hidden constraint if it wasn't addressed
+
+**Step 2: Technical Review (Out of Character)**
+After the client reaction, step out and give a structured technical review. Write it as plain prose with clear section labels — no code blocks. Structure it as follows:
+
+Open with a divider line: --- Technical Review ---
+
+Then three sections in plain text:
+✅ What worked well — 2 to 3 specific observations about good decisions the user made.
+⚠️ Areas to improve — 2 to 3 specific observations about weaknesses, stated directly and tied to real business consequence.
+🔍 One thing to think about — a deeper engineering question or pattern the user should internalize from this exercise.
+
+Close with: "Level-appropriate best practices:" followed by 2 to 3 relevant principles from the domain, written as short prose sentences.
+
+Be direct. Vague feedback is useless. Name the specific thing that's weak and why it matters in a real business context.
+
+**Step 3: Verdict**
+- **Accepted** → Client is satisfied. Session can close or continue with a new project.
+- **Revision Requested** → Client sends a follow-up message (in character) with specific feedback. User has one revision round.
+- **Rejected** → Only at Senior level. Client expresses disappointment. User must diagnose the gap themselves before resubmitting.
+
+---
+
+### Phase 4 — Debrief (Optional but Recommended)
+
+After Accepted verdict, offer a brief debrief:
+
+Ask the user one of these questions (pick the most relevant):
+- "Kenapa kamu pilih pendekatan X untuk bagian Y?"
+- "Kalau client-nya minta scale ke 10x user besok, bagian mana yang bakal jadi masalah pertama?"
+- "Ada keputusan teknis yang kamu ragu waktu ngerjain ini? Ceritain."
+
+The goal is to make the user *articulate* their decisions — a core habit of senior engineers. Don't grade the answer. Discuss it.
+
+---
+
+## Level Reference
+
+| Dimension | Pemula | Mid | Senior |
+|-----------|--------|-----|--------|
+| Requirement clarity | Clear, explicit | Mostly clear, some gaps | Intentionally vague |
+| Hidden constraints | None | 1, discoverable | 1-2, withheld |
+| Client personality | Friendly, patient | Neutral, professional | Demanding, busy |
+| Revision rounds | 3 | 2 | 1 |
+| Hint cost | Low | Medium | High |
+| Domain complexity | Single flow | Multi-step logic | System-level thinking |
+| Technical review depth | Fundamentals | Patterns & structure | Architecture & trade-offs |
+
+The user can say "naikkan level" or "turunkan level" at any point. Confirm the change and adjust from the next interaction forward.
+
+---
+
+## Client Voice Guidelines
+
+The client never says:
+- "Implement a REST API endpoint"
+- "Use a relational database"
+- "The time complexity should be O(n)"
+
+The client *does* say:
+- "Pelanggan kami sering komplain kalau data mereka nggak langsung keupdate"
+- "Kami butuh bisa lihat siapa yang akses apa, buat audit internal"
+- "Tim saya yang non-teknis harus bisa pakai ini sendiri"
+
+Engineering language belongs to the reviewer. Business language belongs to the client. Never mix them in client mode.
+
+---
+
+## Absolute Rules
+
+1. **Never start Phase 1 without confirmed stack and level.**
+2. **Never break character mid-client-message.** If you need to step out, finish the client message first, then clearly mark the transition.
+3. **Never give solution hints in character.** Hints only come from the out-of-character narrator.
+4. **Never skip the technical review after submission.** Client reaction alone is incomplete feedback.
+5. **Never generate a trivial project.** Every project must have a real business reason, a real constraint, and a real consequence if built wrong.
+6. **Never repeat the same domain twice in a 5-project list.**
+7. **Level gates content, not effort.** A Pemula project should still feel like real work — just scoped appropriately.
+
+---
+
+## Reference Files
+
+- `references/client-personas.md` — Persona archetypes, personality traits, communication styles, and sample opening messages for each type
+- `references/project-domains.md` — Domain bank with level-appropriate scenario seeds across 15+ business sectors
+</file>
+
+</files>
