@@ -7,7 +7,7 @@
 - **Alias :** `@ch`
 - **Trigger :** *allow-all*
 - **Router** :
-    - route : `/`,  **load** : `prompts/@challenge/index.md`
+    - route : `/`,  **load** : `module/@challenge/index.md`
 
 <br>
 <br>
