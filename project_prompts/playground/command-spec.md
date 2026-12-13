@@ -74,7 +74,7 @@ Router :
     
     Ketik di chat dengan pola `@<alias-command>` atau `@<alias-command>/<alias-sub-command>`.
     
-- Cara dengan teks biasa (*Intent-based*) :
+- Cara dengan kalimat biasa (*Intent-based*) :
     
     Ketik teks biasa dengan bahasa alami agar merujuk atau mengaktifkan *command* terkait (sesuai pengaturan `Trigger`).
     
