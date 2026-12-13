@@ -18,4 +18,4 @@
 
 - **Alias : `@ctx`**
 - **Trigger : *allow-all***
-- **Load** : Setup lampiran file yang dikirim menjadi konteks obrolon ini
+- **Load** : Tetapkan berkas lampiran atau konten yang disertakan sebagai konteks utama untuk percakapan ini.
