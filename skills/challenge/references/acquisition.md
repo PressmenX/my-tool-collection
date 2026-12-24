@@ -170,7 +170,7 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 
 ### Soal
 
-#### Contoh Soal Building
+### Contoh Soal Building
 
 Tampilkan detail seluruh transaksi yang sudah selesai (*status = 'completed'*), mencakup informasi ID pesanan, nama pelanggan, tanggal pesanan, nama produk, jumlah beli, dan total harga per item (*subtotal = quantity * price*). Urutkan hasil berdasarkan `order_id` menaik, lalu `product_name` secara alfabetis.
 
@@ -184,7 +184,7 @@ Tampilkan detail seluruh transaksi yang sudah selesai (*status = 'completed'*), 
 | 3 | Siti Aminah | 2026-01-12 | Meja Kerja | 1 | 2000000.00 |
 | 5 | Rina Marlina | 2026-01-16 | Laptop Pro | 1 | 15000000.00 |
 
-#### Contoh Soal Dengan Batasan
+### Contoh Soal Dengan Batasan
 
 Tampilkan semua pelanggan aktif (*is_active = TRUE*) beserta jumlah transaksi berstatus *'completed'* yang pernah mereka lakukan (*total_completed_orders*). Pelanggan aktif yang belum pernah memiliki transaksi *'completed'* tetap wajib muncul dengan nilai **0**. Urutkan berdasarkan `full_name` secara alfabetis.
 
@@ -202,7 +202,7 @@ Tampilkan semua pelanggan aktif (*is_active = TRUE*) beserta jumlah transaksi be
 | Dedi Kurniawan | Yogyakarta | 0 |
 | Siti Aminah | Bandung | 1 |
 
-#### Contoh Soal Fixing
+### Contoh Soal Fixing
 
 Query di bawah ini bertujuan menampilkan total pendapatan (*total_revenue*) per kategori produk hanya untuk transaksi berstatus *'completed'*, termasuk kategori yang belum terjual sama sekali. Namun, query ini menghasilkan data yang salah atau tidak sesuai harapan.
 
@@ -228,7 +228,7 @@ Perbaiki query tersebut agar akurat (nilai pendapatan menjadi **0.00** jika tida
 | Elektronik | 30500000.00 |
 | Furnitur | 5500000.00 |
 
-#### Contoh Soal Optimizing 
+### Contoh Soal Optimizing 
 
 Query di bawah ini sudah berjalan dengan benar dan menghasilkan output sesuai target, tetapi strukturnya kurang efisien karena memanggil dan memfilter tabel karyawan berulang kali serta menggunakan subquery bertumpuk. Rapikan dan optimalkan query ini menggunakan **Multiple CTEs** agar lebih bersih dan mudah dibaca.
 
@@ -255,7 +255,7 @@ ORDER BY sub.rata_gaji DESC;
 | Keuangan | 1 | 11000000 |
 | Pemasaran | 1 | 10000000 |
 
-#### Contoh Soal Extending 
+### Contoh Soal Extending 
 
 Saat ini sudah ada query untuk menampilkan nama dan gaji seluruh karyawan:
 
