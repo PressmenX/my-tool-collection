@@ -86,13 +86,10 @@ Urutan isi:
 
 ### 3.3 Soal
 
-Penanda komentar mengikuti bahasa topik. Contoh SQL:
+N. [ Jenis ]
+Isi soal.
+Batasan (jika ada).
 
-```sql
--- N. [ Jenis ]
--- Isi soal.
--- Aturan khusus (jika ada).
-```
 
 **Target Output** (jika ada; urutan: sesuai atau bebas; nama kolom: sesuai jika disebut di soal)
 
