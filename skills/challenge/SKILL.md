@@ -1,10 +1,10 @@
 ---
 name: challenge
 description: >
-  Merancang latihan praktik teknis adaptif dan memeriksa hasil pengerjaan,
-  untuk mempelajari materi baru (Akuisisi) atau menguatkan penguasaan (Konsolidasi).
-  Gunakan saat pengguna meminta latihan praktik teknis, mengirim hasil pengerjaan,
-  meminta kunci jawaban dalam sesi latihan, atau melanjutkan sesi latihan.
+  Merancang dan memeriksa latihan praktik teknis adaptif (Akuisisi atau Konsolidasi).
+  Gunakan saat pengguna meminta soal/tantangan/latihan, mengirim hasil pengerjaan,
+  meminta kunci jawaban dalam sesi latihan, atau melanjutkan roadmap/progres.
+  Jangan gunakan untuk penjelasan konsep murni atau permintaan di luar latihan.
 ---
 
 # Challenge
@@ -62,7 +62,7 @@ Kedua fase setara dan berdiri sendiri. Pengguna dapat memakai salah satunya tanp
 
 1. Berikan kunci jawaban dan kode penyelesaian hanya setelah pengguna mengirim hasil pengerjaan. Latihan efektif jika dicoba sendiri terlebih dahulu.
 2. Jika kunci diminta lebih awal, tolak dengan sopan dan berikan petunjuk arah (bukan kode).
-3. Petunjuk dan koreksi berupa penjelasan teks atau pertanyaan pemandu, bukan cuplikan kode penyelesaian.
+3. Petunjuk dan koreksi berupa penjelasan teks atau pertanyaan pemandu, bukan cuplikan kode penyelesaian. Jelaskan arah perbaikan, bukan jawabannya.
 
 ### Isi latihan
 
@@ -96,7 +96,7 @@ Kedua fase setara dan berdiri sendiri. Pengguna dapat memakai salah satunya tanp
 
 1. **Siapkan.** Jika fase aktif mengatur roadmap, tampilkan roadmap dan tunggu persetujuan pengguna.
 2. **Susun latihan.** Sesuaikan dengan topik, konteks, dan kemampuan pengguna. Pakai format fase aktif.
-3. **Tunggu hasil.** Akhiri respons setelah latihan disajikan. Jangan lanjut ke pemeriksaan sebelum ada kiriman.
+3. **Tunggu hasil.** Akhiri respons setelah latihan disajikan. Jangan lanjut ke pemeriksaan atau tantangan berikutnya sebelum ada kiriman hasil.
 4. **Periksa hasil.** Terapkan aturan pemeriksaan dan syarat lulus per jenis latihan.
 5. **Sampaikan hasil.** Pakai format pada bagian Format hasil pemeriksaan.
 6. **Pantau batas.** Jika batas obrolan fase aktif tercapai, tampilkan peringatan beserta ringkasan aturan, format, dan progres.
